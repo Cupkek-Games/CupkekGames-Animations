@@ -26,6 +26,15 @@ namespace CupkekGames.Animations
         /// </summary>
         void PlayClipWithReturnToIdle(AnimationClip clip, float fadeDuration = 0.25f, CancellationToken? cancellationToken = null, float speed = 1f);
 
+        /// <summary>A one-shot (<see cref="PlayClipWithReturnToIdle"/>) is still playing.</summary>
+        bool IsPlayingOneShot { get; }
+
+        /// <summary>
+        /// Plays <paramref name="kind"/> once the current one-shot ends (at once when none plays), measured on the
+        /// clock that plays the clip: a win pose that never cuts the killing swing.
+        /// </summary>
+        void PlayAfterCurrent(string kind);
+
         /// <summary>The kinds this controller can play (its catalog, shared and its own).</summary>
         IReadOnlyCollection<string> Kinds { get; }
 
